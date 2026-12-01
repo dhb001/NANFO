@@ -10,7 +10,7 @@ x-required-credentials:
 
 services:
   postgres:
-    image: postgres:17.11-bookworm@sha256:3645570cccdfa447589da9f57dd740faa29b30938e861289a5574b6ca6b03826
+    image: postgres:17.12-bookworm@sha256:1eff563f6c868b9b433566e9f3cf6e5c79fbd3b95bf70ec7277d376cdbfc50d7
     container_name: nanfo_postgres
     restart: unless-stopped
     environment:
@@ -32,7 +32,7 @@ services:
       retries: 20
 
   neo4j:
-    image: neo4j:5.26.31-community-trixie@sha256:c7d25c0eeebfe125718d58b72ed5d663c85d0479047733845eb2237c67ce8069
+    image: neo4j:5.26.33-community-trixie@sha256:51d0314ef86074f519003da8dd4daaa9fff72b8479672b742d7cab7f3064e3ed
     container_name: nanfo_neo4j
     restart: unless-stopped
     environment:
@@ -54,7 +54,7 @@ services:
       start_period: 20s
 
   redis:
-    image: redis:7.4.11-bookworm@sha256:4fa24486b8bcca8eec45ee0eb166edc674795e53a2b53d1a9ef263eecebaac85
+    image: redis:7.4.12-bookworm@sha256:6b645a37f49b0546582468706b32e71a8b7fbb5ba4583d0f9e27a8004716b738
     container_name: nanfo_redis
     restart: unless-stopped
     environment:
