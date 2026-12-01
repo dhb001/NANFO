@@ -1,5 +1,5 @@
 # Pinned multi-arch index digest (7.4.11 >= 7.4.6 fixes CVE-2025-49844). The ACL
 # entrypoint is part of the image, so no working-tree file is bind-mounted at runtime.
-FROM redis:7.4.11-bookworm@sha256:4fa24486b8bcca8eec45ee0eb166edc674795e53a2b53d1a9ef263eecebaac85
+FROM redis:7.4.12-bookworm@sha256:6b645a37f49b0546582468706b32e71a8b7fbb5ba4583d0f9e27a8004716b738
 COPY deploy/redis-entrypoint.sh /usr/local/bin/nanfo-redis-entrypoint.sh
 ENTRYPOINT ["sh", "/usr/local/bin/nanfo-redis-entrypoint.sh"]
