@@ -14,7 +14,7 @@ services:
       dockerfile: Dockerfile
     network_mode: none
     cap_drop: [ALL]
-    cap_add: [NET_ADMIN, NET_RAW, SYS_ADMIN]
+    cap_add: [NET_ADMIN, NET_RAW, SYS_ADMIN, SYS_CHROOT]
     security_opt: [no-new-privileges:true]
     read_only: true
     group_add: ["${NANFO_LAB_READER_GID:?Set the backend reader/writer group id (control.py derives it)}"]

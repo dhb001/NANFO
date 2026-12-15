@@ -167,7 +167,7 @@ class ComposeTests(unittest.TestCase):
     def test_default_dev_compose_is_the_c23_successor_profile(self):
         text = (EMULATION / "compose.yaml").read_text()
         self.assertIn("cap_drop: [ALL]", text)
-        self.assertIn("cap_add: [NET_ADMIN, NET_RAW, SYS_ADMIN]", text)
+        self.assertIn("cap_add: [NET_ADMIN, NET_RAW, SYS_ADMIN, SYS_CHROOT]", text)
         self.assertIn("security_opt: [no-new-privileges:true]", text)
         self.assertIn("read_only: true", text)
         self.assertIn("network_mode: none", text)
@@ -263,7 +263,7 @@ class ControlLauncherTests(unittest.TestCase):
 
 class RunnerProfileTests(unittest.TestCase):
     def test_exact_successor_profile_is_accepted(self):
-        profile = requireSuccessorProfile(status=status("CAP_NET_ADMIN", "CAP_NET_RAW", "CAP_SYS_ADMIN"))
+        profile = requireSuccessorProfile(status=status("CAP_NET_ADMIN", "CAP_NET_RAW", "CAP_SYS_ADMIN", "CAP_SYS_CHROOT"))
         self.assertTrue(profile["no_new_privs"])
 
     def test_privileged_extra_missing_or_new_privilege_profiles_are_refused(self):
@@ -283,15 +283,15 @@ class RunnerProfileTests(unittest.TestCase):
             capabilityStatus("Name:\tpython\n")
 
     def test_frr_modes_add_only_net_bind_service(self):
-        frr = status("CAP_NET_ADMIN", "CAP_NET_RAW", "CAP_SYS_ADMIN", "CAP_NET_BIND_SERVICE")
+        frr = status("CAP_NET_ADMIN", "CAP_NET_RAW", "CAP_SYS_ADMIN", "CAP_SYS_CHROOT", "CAP_NET_BIND_SERVICE")
         requireSuccessorProfile(frr=True, status=frr)
         with self.assertRaisesRegex(RuntimeError, "NET_BIND_SERVICE"):
-            requireSuccessorProfile(frr=True, status=status("CAP_NET_ADMIN", "CAP_NET_RAW", "CAP_SYS_ADMIN"))
+            requireSuccessorProfile(frr=True, status=status("CAP_NET_ADMIN", "CAP_NET_RAW", "CAP_SYS_ADMIN", "CAP_SYS_CHROOT"))
         self.assertEqual(FRR_PRIVILEGES, ("-u", "root", "-g", "root"))
 
     def test_frozen_flag_is_never_honoured_by_the_successor(self):
         with patch.dict(os.environ, {"NANFO_LAB_FROZEN": "1"}), self.assertRaisesRegex(RuntimeError, "frozen"):
-            requireSuccessorProfile(status=status("CAP_NET_ADMIN", "CAP_NET_RAW", "CAP_SYS_ADMIN"))
+            requireSuccessorProfile(status=status("CAP_NET_ADMIN", "CAP_NET_RAW", "CAP_SYS_ADMIN", "CAP_SYS_CHROOT"))
 
 
 class ControllerLauncherTests(unittest.TestCase):

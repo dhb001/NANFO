@@ -19,8 +19,8 @@ from emulation.topology import HOSTS, LINKS, SWITCHES, TOPOLOGY_ID, expectedLink
 STATE = Path("/run/nanfo")
 SOCKET = str(STATE / "control.sock")
 # ADR-028 C23 successor capability profile (linux/capability.h bit numbers).
-CAPABILITIES = {"CAP_NET_BIND_SERVICE": 10, "CAP_NET_ADMIN": 12, "CAP_NET_RAW": 13, "CAP_SYS_ADMIN": 21}
-SUCCESSOR_CAPABILITIES = ("CAP_NET_ADMIN", "CAP_NET_RAW", "CAP_SYS_ADMIN")
+CAPABILITIES = {"CAP_NET_BIND_SERVICE": 10, "CAP_NET_ADMIN": 12, "CAP_NET_RAW": 13, "CAP_SYS_CHROOT": 18, "CAP_SYS_ADMIN": 21}
+SUCCESSOR_CAPABILITIES = ("CAP_NET_ADMIN", "CAP_NET_RAW", "CAP_SYS_ADMIN", "CAP_SYS_CHROOT")
 # FRR's ospfd narrows itself to a compiled capability set that includes NET_BIND_SERVICE.
 FRR_CAPABILITIES = (*SUCCESSOR_CAPABILITIES, "CAP_NET_BIND_SERVICE")
 
